@@ -1,0 +1,91 @@
+<!--
+  Autor: Bryan Carrillo
+  Actividad: Desarrollo de estructura HTML básica + Lista de Tareas Interactiva
+  Curso: Desarrollo de Software Backend I
+  Descripción: Esta página fue creada como parte de la actividad del curso. Incluye estructura HTML, listas, estilos básicos, etiquetas como <div> y <span>, y una sección interactiva con JavaScript.
+-->
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Mi Página del Curso</title>
+  <style>
+    body {
+      background-color: #f0f8ff;
+      font-family: Arial, sans-serif;
+    }
+    span {
+      font-weight: bold;
+      color: #ff4500;
+    }
+    #contador {
+      font-weight: bold;
+      color: #007BFF;
+    }
+    button {
+      margin-top: 10px;
+      padding: 8px 16px;
+      font-size: 16px;
+    }
+    ul {
+      margin-top: 20px;
+    }
+    li {
+      margin-bottom: 5px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Encabezado principal -->
+  <h1>Hola mundo</h1>
+
+  <!-- Párrafo introductorio -->
+  <p><em>Esta es mi página web creada para el curso.</em> Aquí aprenderemos sobre <strong>HTML</strong>, <u>CSS</u> y otras tecnologías.</p>
+
+  <!-- Contenedor principal -->
+  <div>
+    <h2>Temas que voy a estudiar</h2>
+    <ol>
+      <li>Aprender <span>HTML</span></li>
+      <li>Practicar <span>CSS</span></li>
+      <li>Explorar <span>JavaScript</span></li>
+    </ol>
+
+    <h2>Herramientas que voy a usar</h2>
+    <ul>
+      <li><span>Visual Studio Code</span></li>
+      <li><span>Google Chrome</span></li>
+      <li><span>GitHub</span></li>
+    </ul>
+  </div>
+
+  <!-- Sección interactiva: Lista de Tareas -->
+  <hr>
+  <h2>Lista de Tareas</h2>
+  <p>Tareas agregadas: <span id="contador">0</span></p>
+  <button onclick="agregarTarea()">Agregar Tarea</button>
+  <ul id="lista-tareas"></ul>
+
+  <script>
+    // Variable global para contar tareas
+    let contador = 0;
+
+    // Función que agrega una nueva tarea
+    function agregarTarea() {
+      contador++; // Incrementa el contador
+
+      const nuevaTarea = document.createElement("li"); // Crea el <li>
+      nuevaTarea.textContent = "Tarea " + contador; // Asigna texto
+
+      const lista = document.getElementById("lista-tareas"); // Obtiene el <ul>
+      lista.appendChild(nuevaTarea); // Agrega el <li> al <ul>
+
+      const spanContador = document.getElementById("contador"); // Obtiene el <span>
+      spanContador.textContent = contador; // Actualiza el número
+    }
+  </script>
+
+</body>
+</html>
